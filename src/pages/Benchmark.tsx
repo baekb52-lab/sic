@@ -4,7 +4,7 @@ import { climateNames, fails, laoPdr, localize, numberLocale, passes, type Copy 
 import type { PageProps } from "../workspace/types.ts";
 import type { Global10CityRow } from "../engine/v2/types.ts";
 import type { BenchmarkMarker, BenchmarkMapProps } from "./BenchmarkMap.tsx";
-import coords from "../../../ds-pipeline/data/processed/country_coords.json";
+import countryCoords from "../assets/country_coords.json";
 import "./benchmark-map.css";
 
 const Map = lazy(() => import("./BenchmarkMap.tsx").catch(() => ({
@@ -189,11 +189,11 @@ export default function Benchmark({ bundle, lang, routeHref }: PageProps) {
     { label: "10–<100", color: "#81dfdc", size: 12, includes: (v: number) => v < 100 },
     { label: "≥100", color: "#b0f4ce", size: 14, includes: () => true },
   ];
-  const countryCoords: Record<string, number[]> = coords;
+  const coordsByIso3: Record<string, number[]> = countryCoords;
   const markers = countries.flatMap((country) => {
     const { iso3 } = country;
     const value = country[countryMetric];
-    const coordinate = countryCoords[iso3];
+    const coordinate = coordsByIso3[iso3];
     if (!coordinate) return [];
     const [lat, lon] = coordinate;
     const band = countryBands.find(({ includes }) => includes(value)) ?? countryBands[0];
